@@ -41,11 +41,43 @@ npm run dev
 ```bash
 npm run dev          # Start dev server (Turbopack)
 npm run build        # Production build
+npm run start        # Serve production build (run after build)
 npm run lint         # Run ESLint
 npm run type-check   # TypeScript check
 npm run test         # Run tests
 npm run format       # Format with Prettier
 ```
+
+### Next.js CLI
+
+The app uses the Next.js CLI for all build and serve steps. Standard usage:
+
+| Command | Purpose |
+|--------|--------|
+| `next dev` | Development with HMR (we use `--turbo` for faster builds) |
+| `next build` | Optimized production build; outputs route sizes and First Load JS |
+| `next start` | Serve the production build (must run `next build` first) |
+
+Useful flags (pass after the script name, e.g. `npm run dev -- -p 4000`):
+
+- **Port**: `-p 4000` or set `PORT=4000`
+- **No lint during build**: `npm run build -- --no-lint`
+- **Debug prerender errors**: `npm run build -- --debug-prerender` (dev only; do not deploy that build)
+
+### Shadcn UI CLI
+
+Components live under `src/components/ui/` and are managed with the [shadcn/ui CLI](https://ui.shadcn.com/docs/installation/next). Config is in `components.json` (aliases, Tailwind path, style: new-york).
+
+- **One-time init** (already done if you ran `./setup.sh`):  
+  `npx shadcn@latest init -d -y`
+- **Add components**:  
+  `npx shadcn@latest add button`  
+  Or use the project script:  
+  `npm run ui:add -- button dialog`
+- **Add multiple**:  
+  `npx shadcn@latest add button card dialog -y`
+
+The CLI updates your existing Tailwind config and CSS when adding components (e.g. accordion keyframes). Run `ui:add` or `shadcn add` from the repo root so `components.json` and `tailwind.config.ts` are found.
 
 ## Deployment
 

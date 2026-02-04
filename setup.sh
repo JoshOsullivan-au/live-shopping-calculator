@@ -19,10 +19,12 @@ echo "📦 Node version: $(node -v)"
 echo "📦 Installing dependencies..."
 npm install --prefer-offline --no-audit
 
-# Initialize shadcn/ui if not already done
-if [ ! -d "components/ui" ]; then
+# Add shadcn/ui components if not already present (CLI writes to src/components/ui per components.json)
+if [ ! -d "src/components/ui" ]; then
     echo "🎨 Setting up shadcn/ui..."
-    npx shadcn@latest init -d -y
+    if [ ! -f "components.json" ]; then
+        npx shadcn@latest init -d -y
+    fi
     npx shadcn@latest add accordion slider card badge tooltip button select dropdown-menu -y
 fi
 
