@@ -1,0 +1,51 @@
+# Live Shopping Calculator - Cursor Rules
+
+## Project Context
+This is a Next.js 14+ calculator app using shadcn/ui components for Australian ecommerce brands to validate live shopping event profitability.
+
+## Tech Stack
+- Next.js 14+ with App Router
+- TypeScript (strict mode)
+- Tailwind CSS
+- shadcn/ui components
+- Recharts for data visualization
+- localStorage for state persistence
+
+## Code Style
+- Use functional components with TypeScript
+- Prefer named exports over default exports
+- Use `cn()` utility for conditional classNames
+- Follow shadcn/ui patterns for component composition
+- Keep components under 150 lines; extract to separate files if larger
+
+## File Organization
+```
+src/
+├── app/           # Next.js App Router pages
+├── components/
+│   ├── ui/        # shadcn/ui primitives (don't modify)
+│   └── calculator/ # Calculator-specific components
+├── hooks/         # Custom React hooks
+└── lib/           # Utilities, types, constants
+```
+
+## Calculator Logic Rules
+1. All calculations use useMemo for performance (<50ms target)
+2. 4 linked calculators must execute in sequence (dependencies)
+3. Guard against division by zero in margin/MER calculations
+4. Scenario multipliers apply to: liveViewers, liveCVR, replayCVR, cplv, aov
+
+## Naming Conventions
+- Components: PascalCase (VerdictCard.tsx)
+- Hooks: camelCase with 'use' prefix (useCalculator.ts)
+- Types: PascalCase with descriptive names (CalculatorInputs)
+- Constants: SCREAMING_SNAKE_CASE (DEFAULT_INPUTS)
+
+## Testing
+- Test calculation accuracy with known inputs
+- Verify verdict thresholds: GO >30%, CAUTION 10-30%, NO-GO <10%
+
+## Performance Requirements
+- Calculation updates: <50ms
+- Initial load: <3s on 3G
+- Bundle size: <500KB initial

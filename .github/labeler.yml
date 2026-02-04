@@ -1,0 +1,33 @@
+# Label configuration for auto-labeling PRs
+
+components:
+  - changed-files:
+    - any-glob-to-any-file: 'src/components/**/*'
+
+hooks:
+  - changed-files:
+    - any-glob-to-any-file: 'src/hooks/**/*'
+
+styles:
+  - changed-files:
+    - any-glob-to-any-file: ['**/*.css', '**/*.scss', 'tailwind.config.*']
+
+tests:
+  - changed-files:
+    - any-glob-to-any-file: ['**/*.test.*', '**/*.spec.*', '__tests__/**/*']
+
+documentation:
+  - changed-files:
+    - any-glob-to-any-file: ['*.md', 'docs/**/*']
+
+dependencies:
+  - changed-files:
+    - any-glob-to-any-file: ['package.json', 'package-lock.json']
+
+ci:
+  - changed-files:
+    - any-glob-to-any-file: ['.github/**/*']
+
+calculator-logic:
+  - changed-files:
+    - any-glob-to-any-file: ['src/lib/calculations.*', 'src/hooks/useCalculator.*']
